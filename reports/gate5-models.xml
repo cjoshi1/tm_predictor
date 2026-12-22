@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="7" time="0.665" timestamp="2026-12-22T12:52:00.345273+05:30" hostname="local"><testcase classname="tests.test_predictor" name="test_e2e1_baseline[targets0]" time="0.079" /><testcase classname="tests.test_predictor" name="test_e2e1_baseline[targets1]" time="0.049" /><testcase classname="tests.test_predictor" name="test_e2e3_deepar[targets0]" time="0.232" /><testcase classname="tests.test_predictor" name="test_e2e3_deepar[targets1]" time="0.094" /><testcase classname="tests.test_predictor" name="test_e2e5_tft[None]" time="0.043"><failure message="RuntimeError: could not create a primitive">tests/test_predictor.py:71: in test_e2e5_tft
+    points = p.predict(series(), quantiles=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/predictor.py:111: in predict
+    return self._forecast(test_df, "prediction", quantiles)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/predictor.py:105: in _forecast
+    result = infer(self.model, partition.dataset, model_id=self.model_id,
+.venv/lib/python3.14/site-packages/torch/utils/_contextlib.py:157: in inference_mode
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/inference.py:118: in infer
+    raw = components(model(x)["prediction"])
+                     ^^^^^^^^
+.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1788: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pytorch_forecasting/models/temporal_fusion_transformer/_tft.py:608: in forward
+    encoder_output, (hidden, cell) = self.lstm_encoder(
+.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1788: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pytorch_forecasting/models/nn/rnn.py:148: in forward
+    packed_out, hidden_state = super().forward(
+.venv/lib/python3.14/site-packages/torch/nn/modules/rnn.py:1178: in forward
+    result = _VF.lstm(
+E   RuntimeError: could not create a primitive</failure></testcase><testcase classname="tests.test_predictor" name="test_e2e5_tft[levels1]" time="0.034"><failure message="RuntimeError: could not create a primitive">tests/test_predictor.py:71: in test_e2e5_tft
+    points = p.predict(series(), quantiles=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/predictor.py:111: in predict
+    return self._forecast(test_df, "prediction", quantiles)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/predictor.py:105: in _forecast
+    result = infer(self.model, partition.dataset, model_id=self.model_id,
+.venv/lib/python3.14/site-packages/torch/utils/_contextlib.py:157: in inference_mode
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/inference.py:118: in infer
+    raw = components(model(x)["prediction"])
+                     ^^^^^^^^
+.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1788: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pytorch_forecasting/models/temporal_fusion_transformer/_tft.py:608: in forward
+    encoder_output, (hidden, cell) = self.lstm_encoder(
+.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1788: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pytorch_forecasting/models/nn/rnn.py:148: in forward
+    packed_out, hidden_state = super().forward(
+.venv/lib/python3.14/site-packages/torch/nn/modules/rnn.py:1178: in forward
+    result = _VF.lstm(
+E   RuntimeError: could not create a primitive</failure></testcase><testcase classname="tests.test_predictor" name="test_e2e9_integer" time="0.033"><failure message="RuntimeError: could not create a primitive">tests/test_predictor.py:80: in test_e2e9_integer
+    pd.testing.assert_frame_equal(p.predict(a), p.predict(b))
+                                  ^^^^^^^^^^^^
+tm_predictor/predictor.py:111: in predict
+    return self._forecast(test_df, "prediction", quantiles)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/predictor.py:105: in _forecast
+    result = infer(self.model, partition.dataset, model_id=self.model_id,
+.venv/lib/python3.14/site-packages/torch/utils/_contextlib.py:157: in inference_mode
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/inference.py:118: in infer
+    raw = components(model(x)["prediction"])
+                     ^^^^^^^^
+.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1788: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pytorch_forecasting/models/temporal_fusion_transformer/_tft.py:608: in forward
+    encoder_output, (hidden, cell) = self.lstm_encoder(
+.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1788: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pytorch_forecasting/models/nn/rnn.py:148: in forward
+    packed_out, hidden_state = super().forward(
+.venv/lib/python3.14/site-packages/torch/nn/modules/rnn.py:1178: in forward
+    result = _VF.lstm(
+E   RuntimeError: could not create a primitive</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="4" time="37.322" timestamp="2026-12-20T20:37:35.656534+05:30"><testcase classname="tests.test_environment" name="test_installation" time="0.004" /><testcase classname="tests.test_environment" name="test_native_checkpoint" time="0.214" /><testcase classname="tests.test_environment" name="test_pruning" time="0.005" /><testcase classname="tests.test_environment" name="test_mlflow" time="2.153" /></testsuite></testsuites>

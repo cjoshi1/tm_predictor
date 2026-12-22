@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="15" skipped="0" tests="53" time="2.678" timestamp="2026-12-21T01:41:34.043422+05:30" hostname="local"><testcase classname="tests.test_data" name="test_data1_shared" time="0.014"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_data.py:17: in test_data1_shared
+    result = indexed(frame.sample(frac=1, random_state=42))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data.py:11: in indexed
+    return index_frame(frame, "date", ["store"], "D")[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:77: in index_frame
+    data["time_idx"] = dates.map(calendar.index)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/series.py:4675: in map
+    new_values = self._map_values(func, na_action=na_action)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/base.py:1020: in _map_values
+    return arr.map(mapper, na_action=na_action)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/arrays/_mixins.py:83: in method
+    return meth(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/arrays/datetimelike.py:767: in map
+    result = map_array(self, mapper, na_action=na_action)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/algorithms.py:1715: in map_array
+    return lib.map_infer(values, mapper)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/lib.pyx:3071: in pandas._libs.lib.map_infer
+    ???
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_data" name="test_data2_6_roundtrip[min]" time="0.001" /><testcase classname="tests.test_data" name="test_data2_6_roundtrip[15min]" time="0.000" /><testcase classname="tests.test_data" name="test_data2_6_roundtrip[h]" time="0.000" /><testcase classname="tests.test_data" name="test_data2_6_roundtrip[6h]" time="0.000" /><testcase classname="tests.test_data" name="test_data2_6_roundtrip[D]" time="0.000"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_data.py:31: in test_data2_6_roundtrip
+    assert [grid.index(dates[i]) for i in (0, 1, 3)] == [0, 1, 3]
+            ^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_data" name="test_data2_6_roundtrip[2D]" time="0.000"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_data.py:31: in test_data2_6_roundtrip
+    assert [grid.index(dates[i]) for i in (0, 1, 3)] == [0, 1, 3]
+            ^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_data" name="test_data2_6_roundtrip[W-MON]" time="0.001" /><testcase classname="tests.test_data" name="test_data2_6_roundtrip[MS]" time="0.001" /><testcase classname="tests.test_data" name="test_data2_6_roundtrip[QS]" time="0.001" /><testcase classname="tests.test_data" name="test_data2_6_roundtrip[QS-FEB]" time="0.000" /><testcase classname="tests.test_data" name="test_data2_6_roundtrip[YS]" time="0.000" /><testcase classname="tests.test_data" name="test_data2_6_roundtrip[YS-JUL]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_frequency[None]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_frequency[0D]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_frequency[W]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_frequency[W-XYZ]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_frequency[2W-MON]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_frequency[ME]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_frequency[B]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_frequency[2MS]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_alignment[MS-2024-02-02]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_alignment[W-MON-2024-01-02]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_alignment[h-2024-01-01 01:01]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_alignment[min-2024-01-01 00:00:00.001]" time="0.000" /><testcase classname="tests.test_data" name="test_data3_multiplier" time="0.000" /><testcase classname="tests.test_data" name="test_data4_duplicate" time="0.001"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_data.py:57: in test_data4_duplicate
+    assert len(indexed(frame)) == 2
+               ^^^^^^^^^^^^^^
+tests/test_data.py:11: in indexed
+    return index_frame(frame, "date", ["store"], "D")[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:77: in index_frame
+    data["time_idx"] = dates.map(calendar.index)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/series.py:4675: in map
+    new_values = self._map_values(func, na_action=na_action)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/base.py:1020: in _map_values
+    return arr.map(mapper, na_action=na_action)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/arrays/_mixins.py:83: in method
+    return meth(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/arrays/datetimelike.py:767: in map
+    result = map_array(self, mapper, na_action=na_action)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/algorithms.py:1715: in map_array
+    return lib.map_infer(values, mapper)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/lib.pyx:3071: in pandas._libs.lib.map_infer
+    ???
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_data" name="test_data5_timestamps[None]" time="0.001" /><testcase classname="tests.test_data" name="test_data5_timestamps[bad1]" time="0.000" /><testcase classname="tests.test_data" name="test_data5_timestamps[2024-01-01T00:00:00Z]" time="0.000" /><testcase classname="tests.test_data" name="test_data7_history" time="0.001"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_data.py:73: in test_data7_history
+    result = indexed(frame.sample(frac=1, random_state=42))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data.py:11: in indexed
+    return index_frame(frame, "date", ["store"], "D")[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:77: in index_frame
+    data["time_idx"] = dates.map(calendar.index)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/series.py:4675: in map
+    new_values = self._map_values(func, na_action=na_action)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/base.py:1020: in _map_values
+    return arr.map(mapper, na_action=na_action)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/arrays/_mixins.py:83: in method
+    return meth(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/arrays/datetimelike.py:767: in map
+    result = map_array(self, mapper, na_action=na_action)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pandas/core/algorithms.py:1715: in map_array
+    return lib.map_infer(values, mapper)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/lib.pyx:3071: in pandas._libs.lib.map_infer
+    ???
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_split" name="test_split6_fraction[10-0.7-3-0]" time="0.001"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_split.py:14: in test_split6_fraction
+    assert validation_start(grid, first, first+n-1, val_split_date=grid.date(first+offset)) == first+offset
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/split.py:10: in validation_start
+    boundary = calendar.index(val_split_date)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_split" name="test_split6_fraction[10-0.7-3-37]" time="0.000"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_split.py:14: in test_split6_fraction
+    assert validation_start(grid, first, first+n-1, val_split_date=grid.date(first+offset)) == first+offset
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/split.py:10: in validation_start
+    boundary = calendar.index(val_split_date)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_split" name="test_split6_fraction[10-0.2-8-0]" time="0.000"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_split.py:14: in test_split6_fraction
+    assert validation_start(grid, first, first+n-1, val_split_date=grid.date(first+offset)) == first+offset
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/split.py:10: in validation_start
+    boundary = calendar.index(val_split_date)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_split" name="test_split6_fraction[10-0.2-8-37]" time="0.000"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_split.py:14: in test_split6_fraction
+    assert validation_start(grid, first, first+n-1, val_split_date=grid.date(first+offset)) == first+offset
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/split.py:10: in validation_start
+    boundary = calendar.index(val_split_date)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_split" name="test_split6_fraction[11-0.2-9-0]" time="0.000"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_split.py:14: in test_split6_fraction
+    assert validation_start(grid, first, first+n-1, val_split_date=grid.date(first+offset)) == first+offset
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/split.py:10: in validation_start
+    boundary = calendar.index(val_split_date)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_split" name="test_split6_fraction[11-0.2-9-37]" time="0.000"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_split.py:14: in test_split6_fraction
+    assert validation_start(grid, first, first+n-1, val_split_date=grid.date(first+offset)) == first+offset
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/split.py:10: in validation_start
+    boundary = calendar.index(val_split_date)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_split" name="test_split6_fraction[100-0.29-71-0]" time="0.000"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_split.py:14: in test_split6_fraction
+    assert validation_start(grid, first, first+n-1, val_split_date=grid.date(first+offset)) == first+offset
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/split.py:10: in validation_start
+    boundary = calendar.index(val_split_date)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_split" name="test_split6_fraction[100-0.29-71-37]" time="0.000"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_split.py:14: in test_split6_fraction
+    assert validation_start(grid, first, first+n-1, val_split_date=grid.date(first+offset)) == first+offset
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/split.py:10: in validation_start
+    boundary = calendar.index(val_split_date)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_split" name="test_split6_fraction[365-0.2-292-0]" time="0.000"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_split.py:14: in test_split6_fraction
+    assert validation_start(grid, first, first+n-1, val_split_date=grid.date(first+offset)) == first+offset
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/split.py:10: in validation_start
+    boundary = calendar.index(val_split_date)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_split" name="test_split6_fraction[365-0.2-292-37]" time="0.000"><failure message="ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day">tests/test_split.py:14: in test_split6_fraction
+    assert validation_start(grid, first, first+n-1, val_split_date=grid.date(first+offset)) == first+offset
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/split.py:10: in validation_start
+    boundary = calendar.index(val_split_date)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tm_predictor/data/preprocessors.py:50: in index
+    delta = pd.Timedelta(days=7) if self.freq.startswith("W-") else pd.Timedelta(self._offset)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pandas/_libs/tslibs/timedeltas.pyx:2296: in pandas._libs.tslibs.timedeltas.Timedelta.__new__
+    ???
+E   ValueError: Value must be Timedelta, string, integer, float, timedelta or convertible, not Day</failure></testcase><testcase classname="tests.test_split" name="test_split6_invalid[None]" time="0.000" /><testcase classname="tests.test_split" name="test_split6_invalid[0]" time="0.000" /><testcase classname="tests.test_split" name="test_split6_invalid[1]" time="0.000" /><testcase classname="tests.test_split" name="test_split6_invalid[-0.1]" time="0.000" /><testcase classname="tests.test_split" name="test_split6_invalid[1.1]" time="0.000" /><testcase classname="tests.test_split" name="test_split6_invalid[inf]" time="0.000" /><testcase classname="tests.test_split" name="test_split6_invalid[nan]" time="0.000" /><testcase classname="tests.test_split" name="test_split6_invalid[0.2]" time="0.000" /><testcase classname="tests.test_split" name="test_split6_dates[bad]" time="0.000" /><testcase classname="tests.test_split" name="test_split6_dates[2024-01-01]" time="0.000" /><testcase classname="tests.test_split" name="test_split6_dates[2024-01-05]" time="0.000" /><testcase classname="tests.test_split" name="test_split6_dates[2024-01-02 12:00]" time="0.000" /></testsuite></testsuites>

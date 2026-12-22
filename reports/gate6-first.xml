@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="9" time="2.180" timestamp="2026-12-22T13:02:55.928125+05:30" hostname="local"><testcase classname="tests.test_tuner" name="test_tune2_best_epoch" time="0.338"><failure message="lightning.fabric.utilities.exceptions.MisconfigurationException: The lr scheduler dict must have the key &quot;scheduler&quot; with its item being an lr scheduler">tests/test_tuner.py:48: in test_tune2_best_epoch
+    study = p.tune(series(), val_split_fraction=.3, n_trials=2,
+tm_predictor/predictor.py:118: in tune
+    return tune(self, df, search_space=search_space, n_trials=n_trials,
+tm_predictor/tuning/optuna_tuner.py:94: in tune
+    fresh._fit_split(pipeline, pipeline.fit_combined(frame))
+tm_predictor/predictor.py:98: in _fit_split
+    trainer.fit(
+tests/test_tuner.py:42: in trace
+    result = original(self, model, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:584: in fit
+    call._call_and_handle_interrupt(
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/call.py:49: in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:630: in _fit_impl
+    self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:1053: in _run
+    self.strategy.setup(self)
+.venv/lib/python3.14/site-packages/lightning/pytorch/strategies/strategy.py:159: in setup
+    self.setup_optimizers(trainer)
+.venv/lib/python3.14/site-packages/lightning/pytorch/strategies/strategy.py:139: in setup_optimizers
+    self.optimizers, self.lr_scheduler_configs = _init_optimizers_and_lr_schedulers(self.lightning_module)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/lightning/pytorch/core/optimizer.py:190: in _init_optimizers_and_lr_schedulers
+    _configure_schedulers_automatic_opt(lr_schedulers, monitor)
+.venv/lib/python3.14/site-packages/lightning/pytorch/core/optimizer.py:266: in _configure_schedulers_automatic_opt
+    raise MisconfigurationException(
+E   lightning.fabric.utilities.exceptions.MisconfigurationException: The lr scheduler dict must have the key "scheduler" with its item being an lr scheduler</failure></testcase><testcase classname="tests.test_tuner" name="test_tune3_rows[combined]" time="0.049"><failure message="lightning.fabric.utilities.exceptions.MisconfigurationException: The lr scheduler dict must have the key &quot;scheduler&quot; with its item being an lr scheduler">tests/test_tuner.py:84: in test_tune3_rows
+    study = p.tune(frame, val_split_date="2024-01-15", search_space={"width":[3]},
+tm_predictor/predictor.py:118: in tune
+    return tune(self, df, search_space=search_space, n_trials=n_trials,
+tm_predictor/tuning/optuna_tuner.py:94: in tune
+    fresh._fit_split(pipeline, pipeline.fit_combined(frame))
+tm_predictor/predictor.py:98: in _fit_split
+    trainer.fit(
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:584: in fit
+    call._call_and_handle_interrupt(
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/call.py:49: in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:630: in _fit_impl
+    self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:1053: in _run
+    self.strategy.setup(self)
+.venv/lib/python3.14/site-packages/lightning/pytorch/strategies/strategy.py:159: in setup
+    self.setup_optimizers(trainer)
+.venv/lib/python3.14/site-packages/lightning/pytorch/strategies/strategy.py:139: in setup_optimizers
+    self.optimizers, self.lr_scheduler_configs = _init_optimizers_and_lr_schedulers(self.lightning_module)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/lightning/pytorch/core/optimizer.py:190: in _init_optimizers_and_lr_schedulers
+    _configure_schedulers_automatic_opt(lr_schedulers, monitor)
+.venv/lib/python3.14/site-packages/lightning/pytorch/core/optimizer.py:266: in _configure_schedulers_automatic_opt
+    raise MisconfigurationException(
+E   lightning.fabric.utilities.exceptions.MisconfigurationException: The lr scheduler dict must have the key "scheduler" with its item being an lr scheduler</failure></testcase><testcase classname="tests.test_tuner" name="test_tune3_rows[train]" time="0.055" /><testcase classname="tests.test_tuner" name="test_tune4_tracking" time="0.935"><failure message="assert 4 == 2">~/code/tm_predictor/tests/test_tuner.py:122: in test_tune4_tracking
+    assert run.data.metrics["best_epoch"] == trial.user_attrs["best_epoch"] == 2
+E   assert 4 == 2</failure></testcase><testcase classname="tests.test_tuner" name="test_tune5_spaces[tft-attention_head_size]" time="0.077"><failure message="lightning.fabric.utilities.exceptions.MisconfigurationException: The lr scheduler dict must have the key &quot;scheduler&quot; with its item being an lr scheduler">tests/test_tuner.py:134: in test_tune5_spaces
+    study = p.tune(series(), val_split_fraction=.3, n_trials=2, pruner=First(),
+tm_predictor/predictor.py:118: in tune
+    return tune(self, df, search_space=search_space, n_trials=n_trials,
+tm_predictor/tuning/optuna_tuner.py:94: in tune
+    fresh._fit_split(pipeline, pipeline.fit_combined(frame))
+tm_predictor/predictor.py:98: in _fit_split
+    trainer.fit(
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:584: in fit
+    call._call_and_handle_interrupt(
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/call.py:49: in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:630: in _fit_impl
+    self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:1053: in _run
+    self.strategy.setup(self)
+.venv/lib/python3.14/site-packages/lightning/pytorch/strategies/strategy.py:159: in setup
+    self.setup_optimizers(trainer)
+.venv/lib/python3.14/site-packages/lightning/pytorch/strategies/strategy.py:139: in setup_optimizers
+    self.optimizers, self.lr_scheduler_configs = _init_optimizers_and_lr_schedulers(self.lightning_module)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/lightning/pytorch/core/optimizer.py:190: in _init_optimizers_and_lr_schedulers
+    _configure_schedulers_automatic_opt(lr_schedulers, monitor)
+.venv/lib/python3.14/site-packages/lightning/pytorch/core/optimizer.py:266: in _configure_schedulers_automatic_opt
+    raise MisconfigurationException(
+E   lightning.fabric.utilities.exceptions.MisconfigurationException: The lr scheduler dict must have the key "scheduler" with its item being an lr scheduler</failure></testcase><testcase classname="tests.test_tuner" name="test_tune5_spaces[small-width]" time="0.050"><failure message="lightning.fabric.utilities.exceptions.MisconfigurationException: The lr scheduler dict must have the key &quot;scheduler&quot; with its item being an lr scheduler">tests/test_tuner.py:134: in test_tune5_spaces
+    study = p.tune(series(), val_split_fraction=.3, n_trials=2, pruner=First(),
+tm_predictor/predictor.py:118: in tune
+    return tune(self, df, search_space=search_space, n_trials=n_trials,
+tm_predictor/tuning/optuna_tuner.py:94: in tune
+    fresh._fit_split(pipeline, pipeline.fit_combined(frame))
+tm_predictor/predictor.py:98: in _fit_split
+    trainer.fit(
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:584: in fit
+    call._call_and_handle_interrupt(
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/call.py:49: in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:630: in _fit_impl
+    self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:1053: in _run
+    self.strategy.setup(self)
+.venv/lib/python3.14/site-packages/lightning/pytorch/strategies/strategy.py:159: in setup
+    self.setup_optimizers(trainer)
+.venv/lib/python3.14/site-packages/lightning/pytorch/strategies/strategy.py:139: in setup_optimizers
+    self.optimizers, self.lr_scheduler_configs = _init_optimizers_and_lr_schedulers(self.lightning_module)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/lightning/pytorch/core/optimizer.py:190: in _init_optimizers_and_lr_schedulers
+    _configure_schedulers_automatic_opt(lr_schedulers, monitor)
+.venv/lib/python3.14/site-packages/lightning/pytorch/core/optimizer.py:266: in _configure_schedulers_automatic_opt
+    raise MisconfigurationException(
+E   lightning.fabric.utilities.exceptions.MisconfigurationException: The lr scheduler dict must have the key "scheduler" with its item being an lr scheduler</failure></testcase><testcase classname="tests.test_tuner" name="test_tune5_spaces[deepar-rnn_layers]" time="0.065"><failure message="lightning.fabric.utilities.exceptions.MisconfigurationException: The lr scheduler dict must have the key &quot;scheduler&quot; with its item being an lr scheduler">tests/test_tuner.py:134: in test_tune5_spaces
+    study = p.tune(series(), val_split_fraction=.3, n_trials=2, pruner=First(),
+tm_predictor/predictor.py:118: in tune
+    return tune(self, df, search_space=search_space, n_trials=n_trials,
+tm_predictor/tuning/optuna_tuner.py:94: in tune
+    fresh._fit_split(pipeline, pipeline.fit_combined(frame))
+tm_predictor/predictor.py:98: in _fit_split
+    trainer.fit(
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:584: in fit
+    call._call_and_handle_interrupt(
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/call.py:49: in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:630: in _fit_impl
+    self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+.venv/lib/python3.14/site-packages/lightning/pytorch/trainer/trainer.py:1053: in _run
+    self.strategy.setup(self)
+.venv/lib/python3.14/site-packages/lightning/pytorch/strategies/strategy.py:159: in setup
+    self.setup_optimizers(trainer)
+.venv/lib/python3.14/site-packages/lightning/pytorch/strategies/strategy.py:139: in setup_optimizers
+    self.optimizers, self.lr_scheduler_configs = _init_optimizers_and_lr_schedulers(self.lightning_module)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/lightning/pytorch/core/optimizer.py:190: in _init_optimizers_and_lr_schedulers
+    _configure_schedulers_automatic_opt(lr_schedulers, monitor)
+.venv/lib/python3.14/site-packages/lightning/pytorch/core/optimizer.py:266: in _configure_schedulers_automatic_opt
+    raise MisconfigurationException(
+E   lightning.fabric.utilities.exceptions.MisconfigurationException: The lr scheduler dict must have the key "scheduler" with its item being an lr scheduler</failure></testcase><testcase classname="tests.test_tuner" name="test_tune5_baseline" time="0.001" /><testcase classname="tests.test_tuner" name="test_tune5_rejection" time="0.003" /></testsuite></testsuites>
